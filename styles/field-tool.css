@@ -1,0 +1,942 @@
+@font-face {
+  font-family: "Barlow";
+  font-style: italic;
+  font-weight: 800;
+  font-display: swap;
+  src: url(../assets/fonts/7cHsv4kjgoGqM7E_CfOc5lop.ttf) format("truetype");
+}
+@font-face {
+  font-family: "Barlow";
+  font-style: italic;
+  font-weight: 900;
+  font-display: swap;
+  src: url(../assets/fonts/7cHsv4kjgoGqM7E_CfO451op.ttf) format("truetype");
+}
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../assets/fonts/7cHqv4kjgoGqM7E3_-gc4A.ttf) format("truetype");
+}
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../assets/fonts/7cHqv4kjgoGqM7E30-8c4A.ttf) format("truetype");
+}
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../assets/fonts/7cHqv4kjgoGqM7E3t-4c4A.ttf) format("truetype");
+}
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(../assets/fonts/7cHqv4kjgoGqM7E3q-0c4A.ttf) format("truetype");
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: italic;
+  font-weight: 800;
+  font-display: swap;
+  src: url(../assets/fonts/HTxyL3I-JCGChYJ8VI-L6OO_au7B6xTrf3fWvA.ttf)
+    format("truetype");
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: italic;
+  font-weight: 900;
+  font-display: swap;
+  src: url(../assets/fonts/HTxyL3I-JCGChYJ8VI-L6OO_au7B6xTrW3bWvA.ttf)
+    format("truetype");
+}
+
+.inside .dexhead,
+.inside .hub-strip,
+.inside .tab-bar,
+.inside .bezelwrap:before,
+.inside .bezelwrap:after {
+  display: none !important;
+}
+.inside .bezelwrap,
+.inside #app {
+  margin: 0;
+  padding: 0;
+  clip-path: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.inside #app {
+  padding: 10px 12px 24px;
+}
+.inside .app-shell {
+  padding: 0;
+}
+.inside.v3:not(.fg-focus) .fg-aux,
+.inside.v3.fg-focus
+  :is(.fg-folded, .fg-out, .fg-repeated, .guide-toggle-row, .view-segments) {
+  display: none !important;
+}
+.inside.fg-focus {
+  --dx-display: Barlow, sans-serif;
+}
+.inside.fg-focus:not([data-theme="light"]) {
+  --dx-screen: #101926;
+  --dx-screen-card: #1a283d;
+  --dx-screen-card-raised: #22334d;
+  --dx-line: #354861;
+  --dx-muted: #b5c6dd;
+  --dx-lens-blue: #64e5ff;
+  --dx-text: #f5f7ff;
+}
+.fg-focus body,
+.fg-focus #app :is(button, input, select, textarea) {
+  font-family: Barlow, sans-serif;
+}
+.inside.fg-focus #app {
+  scroll-padding: 8px;
+  scrollbar-width: thin;
+}
+.fg-focus #app :is(h2, h3, h4) {
+  font-family: Barlow, sans-serif;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.fg-focus #app h2 {
+  font-style: italic;
+  font-size: 1.32rem;
+}
+.fg-focus #app .fg-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  margin: -10px -12px 12px;
+  border-bottom: 1px solid #496384;
+  min-height: 122px;
+  background: #111d30;
+  color: white;
+}
+.fg-scene,
+.fg-banner:before,
+.fg-pokemon {
+  position: absolute;
+  pointer-events: none;
+}
+.fg-scene {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  inset: 0;
+  z-index: -3;
+}
+.fg-banner:before {
+  content: "";
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(90deg, #0a1229f7, #0c1830bf 40%, #1c335620 86%),
+    linear-gradient(transparent 60%, #09152d8a);
+}
+.fg-title {
+  padding: 13px 0 14px 16px;
+  width: 62%;
+  text-shadow: 0 1px 4px #0006;
+  z-index: 1;
+}
+.fg-focus #app .fg-kicker {
+  font:
+    800 11px Barlow,
+    sans-serif;
+  color: #ffdb54;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+}
+.fg-focus #app .fg-banner h1 {
+  font:
+    italic 900 32px/1.03 Barlow,
+    sans-serif;
+  letter-spacing: -0.85px;
+  color: #fff;
+  margin: 4px 0 6px;
+  padding: 0;
+}
+.fg-focus #app .fg-banner h1.fg-long {
+  font-size: 26px;
+}
+.fg-focus #app .fg-title p {
+  font:
+    600 14px/1.25 Barlow,
+    sans-serif;
+  margin: 0;
+  color: #e0efff;
+}
+.fg-pokemon {
+  object-fit: contain;
+  width: 41%;
+  height: 98%;
+  max-width: 190px;
+  right: 2%;
+  top: 1%;
+  filter: drop-shadow(0 5px 4px #09173286);
+  z-index: -1;
+}
+.fg-focus #app button.fg-help {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  font-weight: 800;
+  font-size: 17px;
+  width: 34px;
+  height: 34px;
+  min-height: 34px;
+  padding: 0;
+  background: #0e1a30ca;
+  border-radius: 50%;
+  color: white;
+  border: 1px solid #ffffff6e;
+}
+.fg-focus
+  #app
+  :is(.fg-siblings, .fg-jumps select, .fg-skip, .fg-fold, .fg-find input) {
+  min-height: 42px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--cyan);
+  border-radius: 10px;
+  padding: 8px 11px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.fg-focus #app :is(.fg-siblings, .fg-fold, .fg-find input) {
+  width: 100%;
+  margin: 0 0 8px;
+}
+.fg-focus #app .fg-fold {
+  display: flex;
+  text-align: left;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 7px 2px;
+}
+.fg-fold:after {
+  content: "+";
+  font-weight: 500;
+  font-size: 20px;
+}
+.fg-fold[aria-expanded="true"]:after {
+  content: "−";
+}
+.fg-focus #app .fg-small {
+  min-height: 36px;
+  margin: 2px 0 0;
+  font-size: 13px;
+  border: 0;
+  padding: 3px 0;
+}
+.fg-jumps {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.fg-focus #app .fg-jumps > * {
+  flex: 1 1 0;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+  padding: 7px;
+}
+.fg-find {
+  position: relative;
+  grid-column: 1/-1;
+  display: block;
+}
+.fg-focus #app .fg-find input {
+  color: var(--text);
+  padding: 9px 84px 9px 12px;
+  font-size: 16px;
+  background: var(--panel-raised);
+  font-weight: 500;
+}
+.fg-focus #app .fg-find input::placeholder {
+  color: var(--muted);
+}
+.fg-find span {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  color: var(--cyan);
+  font-size: 13px;
+  font-weight: 700;
+}
+.fg-focus #app .fg-candidates {
+  max-height: 245px;
+  overflow: auto;
+}
+.fg-focus
+  #app
+  :is(.more-view, .collection-view, .pvp-view, .triage-view, .raid-target-view)
+  > .safe-escape:first-child {
+  display: none;
+}
+@media (min-width: 580px) {
+  .fg-pokemon {
+    right: 7%;
+  }
+  .fg-focus #app .fg-banner h1 {
+    font-size: 36px;
+  }
+}
+.fg-focus #app .fg-banner {
+  min-height: 113px;
+}
+.fg-focus #app .fg-title {
+  width: 65%;
+}
+.fg-focus #app .fg-banner h1 {
+  font-size: clamp(25px, 7.6vw, 33px);
+}
+.fg-focus #app .fg-has-cp {
+  padding-bottom: 38px;
+}
+.fg-focus #app .fg-has-cp .fg-pokemon {
+  height: calc(98% - 38px);
+}
+.fg-cp {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 15px;
+  gap: 6px;
+  font:
+    600 14px Barlow,
+    sans-serif;
+  background: #102239ef;
+  color: #c8dbf1;
+  height: 38px;
+}
+.fg-cp strong {
+  color: #ffda54;
+  font-size: 17px;
+}
+.fg-cp span:nth-child(3) {
+  margin-left: auto;
+}
+.fg-focus
+  #app
+  :is(
+    input[type="search"],
+    input[type="text"],
+    input[type="number"],
+    .pvp-filter-search input,
+    .swap-search input,
+    select:not(.fg-aux)
+  ) {
+  border-radius: 10px;
+  border: 1px solid #547491;
+  background: var(--panel-raised);
+  color: var(--text);
+  font-size: 16px;
+  padding-inline: 10px;
+  min-height: 44px;
+  max-width: 100%;
+}
+.fg-focus #app input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.fg-focus #app .fg-candidates {
+  display: flex;
+  gap: 6px;
+  flex-direction: column;
+  max-height: 127px;
+  margin: 6px 0 12px;
+  scrollbar-width: thin;
+}
+.fg-focus #app .fg-candidates button.swap-opponent-card {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 9px;
+  width: 100%;
+  min-height: 54px;
+  margin: 0;
+  flex-shrink: 0;
+  font-weight: 600;
+}
+.fg-focus #app .fg-candidates .sprite,
+.fg-focus #app .fg-candidates img {
+  width: 40px;
+  height: 40px;
+}
+.fg-focus #app .compare-pickers {
+  gap: 2px;
+}
+.fg-focus #app .fg-jumps .fg-siblings {
+  margin: 0;
+}
+.fg-focus
+  #app
+  :is(
+    .dupe-group-list,
+    .dupe-instance-list,
+    .teamfinder-trios,
+    .teamfinder-trios ul.cup-team,
+    .buildnext-lane-list,
+    .candyplan-list,
+    .powerup-list,
+    .xl-list,
+    .mastery-grid,
+    .more-card-list
+  ) {
+  padding: 0;
+  list-style: none;
+  margin: 7px 0;
+}
+.fg-focus #app .dupe-instance-row,
+.fg-focus #app .dupe-instance-body {
+  min-width: 0;
+}
+.fg-focus
+  #app
+  :is(
+    .powerup-row,
+    .xl-row,
+    .dupe-group,
+    .buildnext-lane,
+    .candyplan-row,
+    .buddy-row,
+    .fg-date
+  ) {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 12px;
+  margin: 0 0 8px;
+}
+.fg-focus #app .fg-with-portrait {
+  position: relative;
+  padding-left: 75px;
+  min-height: 80px;
+}
+.fg-focus #app .fg-with-portrait article {
+  padding: 0;
+}
+.fg-portrait {
+  position: absolute;
+  left: 7px;
+  top: 11px;
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 5px #050e1e66);
+}
+.fg-focus #app .powerup-row strong {
+  font-size: 18px;
+}
+.fg-focus #app .powerup-row-levels {
+  font-size: 14px;
+  color: var(--cyan);
+  margin: 0;
+}
+.fg-focus #app .powerup-row-cost {
+  display: block;
+  line-height: 1.35;
+  font-size: 14px;
+  margin: 4px 0;
+}
+.fg-focus #app .powerup-row-gain {
+  color: var(--green);
+  line-height: 1.3;
+  font-size: 13px;
+}
+.fg-focus #app .xl-row-heading {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 2px 8px;
+  font-size: 17px;
+}
+.fg-focus #app .xl-row-heading .sprite {
+  grid-row: 1/5;
+}
+.fg-focus #app .xl-row-heading .xl-row-level {
+  grid-column: 2;
+  margin: 0;
+  font-size: 14px;
+}
+.fg-focus #app .xl-row-heading .xl-row-level:last-child {
+  color: var(--cyan);
+}
+.fg-focus #app .teamfinder-trios > details summary {
+  font-size: 16px;
+  line-height: 1.35;
+}
+.fg-focus #app .teamfinder-trios > details summary small {
+  display: block;
+  color: var(--cyan);
+  margin-top: 3px;
+  font-size: 14px;
+}
+.fg-trio {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.fg-trio img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  border-radius: 13px;
+  background: var(--screen-bg);
+}
+.fg-focus #app .teamfinder-trios > details[open] .fg-trio {
+  display: none;
+}
+.fg-focus #app .fg-weak {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.fg-focus #app .fg-date {
+  display: grid;
+  grid-template-columns: 49px 1fr;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.fg-date strong {
+  color: var(--cyan);
+}
+.fg-focus #app .fg-cups p {
+  font-size: 15px;
+  color: var(--amber);
+}
+.fg-focus #app .fg-fold {
+  background: transparent;
+  min-height: 40px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 6px 0;
+  border-radius: 0;
+  margin: 0 0 6px;
+}
+.fg-focus #app .fg-fold.fg-small {
+  border: 0;
+  margin: 0;
+  padding: 4px 0 0;
+  min-height: 33px;
+}
+.fg-focus #app .more-view > .more-section > .fg-fold:first-child,
+.fg-focus
+  #app
+  .more-view
+  > .more-section
+  > .fg-repeated
+  + .fg-repeated
+  + .fg-fold {
+  margin-top: 0;
+}
+.fg-focus
+  #app
+  .more-view
+  > .more-section:has(> .fg-repeated + .fg-repeated + .fg-fold) {
+  padding-block: 5px;
+}
+.fg-focus #app .pvp-filter-row {
+  gap: 6px;
+}
+.fg-focus #app .pvp-controls-compact {
+  position: static;
+}
+.fg-focus #app .raid-target-view > .pvp-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.fg-focus #app .raid-target-view > .pvp-controls label {
+  min-width: 0;
+}
+.fg-focus #app .raid-target-view > .pvp-controls :is(select, input) {
+  width: 100%;
+}
+.fg-focus #app :is(.raid-gallery-tile, .raid-gallery-grid) {
+  max-width: 100%;
+}
+.fg-focus #app .fg-find,
+.fg-focus #app .type-list > .fg-find {
+  margin-bottom: 0;
+}
+.fg-focus #app .fg-find input[type="search"] {
+  padding-right: 82px;
+}
+.fg-focus #app .teamfinder-view .placement-controls {
+  gap: 6px;
+  margin: 6px 0;
+}
+.fg-focus #app .placement-controls button[aria-pressed="true"] {
+  background: var(--cyan);
+  color: var(--cyan-ink);
+}
+.fg-focus
+  #app
+  :is(.guide-toggle-row, .view-segments, .fg-out, .fg-folded, .fg-repeated) {
+  display: none !important;
+}
+.fg-focus #app :is(.roster-row, .more-list-card, .pvp-card, .home-boss-card) {
+  border-radius: 13px;
+}
+@media (max-width: 340px) {
+  .fg-focus #app .fg-skip {
+    font-size: 13px;
+  }
+  .fg-focus #app .fg-with-portrait {
+    padding-left: 60px;
+  }
+  .fg-portrait {
+    width: 48px;
+    height: 48px;
+  }
+}
+.fg-focus #app .fg-starters[hidden] {
+  display: none;
+}
+.fg-pickline,
+.fg-options {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.fg-pickline {
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 1px;
+}
+.fg-options {
+  overflow: auto;
+  max-width: 100%;
+  scrollbar-width: thin;
+  padding: 0 0 5px;
+}
+.fg-focus #app .fg-pickline button {
+  color: var(--cyan);
+  background: none;
+  border: 0;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 7px 1px;
+  min-height: 36px;
+}
+.fg-focus #app .fg-option {
+  flex: 0 0 78px;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(152deg, var(--panel-raised), var(--panel));
+  padding: 4px 2px 7px;
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  font-size: 13px;
+  color: var(--text);
+}
+.fg-option img {
+  width: 55px;
+  height: 52px;
+  object-fit: contain;
+}
+.fg-option span {
+  max-width: 72px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.fg-focus
+  #app
+  :is(
+    .compare-view,
+    .compare-pickers,
+    .compare-picker,
+    .spreadcheck-picker,
+    .fg-starters
+  ) {
+  max-width: 100%;
+  min-width: 0;
+}
+.fg-focus #app .fg-candidates button.swap-opponent-card {
+  flex-direction: row;
+}
+.fg-focus #app input:not([type]) {
+  background: var(--panel-raised);
+  color: var(--text);
+  border: 1px solid #526884;
+  padding: 8px;
+  border-radius: 10px;
+  min-height: 44px;
+  font-size: 16px;
+}
+.fg-focus #app .raid-target-view > .pvp-controls .resource-inline-input {
+  grid-column: 1/-1;
+}
+.fg-focus #app .raid-target-view > .pvp-controls .resource-inline-input input {
+  width: 100%;
+}
+.fg-focus
+  #app
+  .spreadcheck-view
+  :is(.fallback-section, .spreadcheck-picker)
+  button:not([class]),
+.fg-focus #app .compare-picker button:not([class]) {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  min-height: 40px;
+  padding: 7px 12px;
+  background: var(--panel-raised);
+  color: var(--cyan);
+}
+.fg-focus #app label:has(> [data-spreadcheck-iv]) {
+  display: inline-grid;
+  width: 30%;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.fg-focus #app label > [data-spreadcheck-iv] {
+  width: 100%;
+  font-weight: 700;
+}
+.fg-focus #app .fg-starters {
+  contain: inline-size;
+  width: 100%;
+}
+.fg-focus #app :is(.more-view, .spreadcheck-view, .trade-planner-view) {
+  min-width: 0;
+}
+.fg-focus #app label:has(> [data-spreadcheck-iv]) {
+  margin: 0 6px 7px 0;
+}
+.fg-focus #app .fg-option:active {
+  border-color: var(--cyan);
+}
+.fg-focus #app .compare-pickers.fg-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+.fg-focus #app .fg-pair .compare-picked {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 4px;
+  margin: 0;
+  text-align: center;
+  font:
+    800 17px Barlow,
+    sans-serif;
+}
+.fg-focus #app .fg-pair .sprite {
+  display: none;
+}
+.fg-focus #app .fg-pair button:not([class]) {
+  background: none;
+  border: 0;
+  color: var(--cyan);
+  font:
+    700 14px Barlow,
+    sans-serif;
+  padding: 4px;
+  min-height: 33px;
+  width: 100%;
+}
+.fg-focus #app .fg-fighter {
+  width: 100%;
+  height: 79px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 4px #06122880);
+}
+.fg-focus #app .fg-versus {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+.fg-focus #app .fg-versus :is(th, td) {
+  font:
+    600 14px/1.25 Barlow,
+    sans-serif;
+  text-align: center;
+  padding: 11px 3px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+.fg-focus #app .fg-versus tbody tr:nth-child(odd) {
+  background: var(--panel);
+}
+.fg-focus #app .fg-versus td {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+.fg-focus #app .fg-versus tbody tr:nth-child(-n + 4) td {
+  font-size: 18px;
+}
+.fg-focus #app .fg-versus thead th {
+  color: var(--cyan);
+  font-weight: 800;
+}
+.fg-focus #app .fg-versus td.fg-win {
+  color: var(--amber);
+  font-weight: 800;
+}
+@media (max-width: 360px) {
+  .inside.v3:not(.fg-focus) #app .elitetm-view {
+    min-width: 0;
+  }
+  .inside.v3:not(.fg-focus) #app .elitetm-view .xl-row-heading {
+    flex-wrap: wrap;
+  }
+  .inside.v3:not(.fg-focus) #app .raid-target-view input {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .inside.v3:not(.fg-focus) #app .raid-target-view label {
+    min-width: 0;
+  }
+}
+
+.boxWhy,
+.fitBrief {
+  font-family: Barlow, system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.3;
+  font-weight: 500;
+  text-align: left;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.boxWhy {
+  display: block;
+  flex-basis: 100%;
+  grid-column: 1/-1;
+  margin: 6px 0 3px;
+  padding: 4px 0 4px 9px;
+  border-left: 2px solid var(--cyan);
+}
+.boxWhy b,
+.fitBrief b {
+  color: var(--cyan);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+  margin-right: 4px;
+}
+.fitBrief {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 11px;
+  margin: 0 0 9px;
+  padding: 0 11px;
+}
+.fitBrief summary {
+  position: relative;
+  cursor: pointer;
+  padding: 8px 22px 8px 0;
+  list-style: none;
+}
+.fitBrief summary::-webkit-details-marker {
+  display: none;
+}
+.fitBrief summary:after {
+  content: "+";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 22px;
+  color: var(--cyan);
+}
+.fitBrief[open] summary:after {
+  content: "−";
+}
+.fitBrief b,
+.fitBrief span {
+  display: block;
+}
+.fitBrief p {
+  margin: 2px 0 10px;
+  color: var(--muted);
+}
+#app
+  :is(
+    .raid-gallery-tile,
+    .instance-row,
+    .buddy-row,
+    .powerup-row,
+    .pvp-team-member,
+    .teamfinder-trios .cup-team li,
+    .xl-row,
+    .candyplan-row,
+    .compare-picked,
+    .raid-card
+  ):has(> .boxWhy) {
+  flex-wrap: wrap;
+}
+#app .raid-gallery-tile .boxWhy {
+  font-size: 12px;
+  padding-left: 4px;
+}
+#app .raid-gallery-tile:has(.boxWhy) {
+  width: auto;
+  min-width: 0;
+  height: auto;
+}
+#app .raid-gallery-grid:has(.boxWhy) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+}
+#app .raid-gallery-tile:only-child:has(.boxWhy) {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  align-items: center;
+  text-align: left;
+}
+#app .wk-item .boxWhy {
+  display: block;
+  grid-column: 1/-1;
+}
+#app .journal-raid-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#app .journal-raid-row {
+  align-items: flex-start;
+}
+#app .journal-raid-name .boxWhy {
+  font-size: 13px;
+}

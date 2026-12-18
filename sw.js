@@ -37,6 +37,37 @@ const MANIFEST_PATH = "release-manifest.json";
 const SPRITE_DEX_COUNT = 1025;
 const SHELL_CODE_FILES = Object.freeze([
   "./",
+  "./assets/canopy.webp",
+  "./assets/ember.webp",
+  "./assets/fonts/7cHqv4kjgoGqM7E30-8c4A.ttf",
+  "./assets/fonts/7cHqv4kjgoGqM7E3_-gc4A.ttf",
+  "./assets/fonts/7cHqv4kjgoGqM7E3q-0c4A.ttf",
+  "./assets/fonts/7cHqv4kjgoGqM7E3t-4c4A.ttf",
+  "./assets/fonts/7cHsv4kjgoGqM7E_CfO451op.ttf",
+  "./assets/fonts/7cHsv4kjgoGqM7E_CfOc5lop.ttf",
+  "./assets/fonts/HTxyL3I-JCGChYJ8VI-L6OO_au7B6xTrW3bWvA.ttf",
+  "./assets/fonts/HTxyL3I-JCGChYJ8VI-L6OO_au7B6xTrf3fWvA.ttf",
+  "./assets/fonts/barlow-OFL.txt",
+  "./assets/fonts/barlowcondensed-OFL.txt",
+  "./assets/icons/bug.svg",
+  "./assets/icons/dark.svg",
+  "./assets/icons/dragon.svg",
+  "./assets/icons/electric.svg",
+  "./assets/icons/fairy.svg",
+  "./assets/icons/fighting.svg",
+  "./assets/icons/fire.svg",
+  "./assets/icons/flying.svg",
+  "./assets/icons/ghost.svg",
+  "./assets/icons/grass.svg",
+  "./assets/icons/ground.svg",
+  "./assets/icons/ice.svg",
+  "./assets/icons/normal.svg",
+  "./assets/icons/poison.svg",
+  "./assets/icons/psychic.svg",
+  "./assets/icons/rock.svg",
+  "./assets/icons/steel.svg",
+  "./assets/icons/water.svg",
+  "./assets/tide.webp",
   "./icons/apple-touch-icon.png",
   "./icons/field-guide.svg",
   "./icons/icon-192.png",
@@ -50,6 +81,8 @@ const SHELL_CODE_FILES = Object.freeze([
   "./src/release-manager.js",
   "./src/sprites.js",
   "./styles/app.css",
+  "./styles/field-tool.css",
+  "./styles/field.css",
 ]);
 
 // Sprites live in their OWN cache, versioned independently of the shell.
@@ -703,6 +736,11 @@ export async function fetchWithinWorker(request, environment = {}) {
     return env.fetch(request, { cache: "no-store" });
   }
   if (url.pathname.startsWith(`${scope.pathname}sprites/`) && url.pathname.endsWith(".png")) {
+    return fetchSpriteCacheFirst(request, env);
+  }
+  // The illustrated Dex is large. Cache viewed assets only, and let the
+  // browser handle range requests for audio rather than caching partial bytes.
+  if (["art", "shiny", "cries"].some(dir => url.pathname.startsWith(`${scope.pathname}assets/${dir}/`)) && !request.headers?.has?.("Range")) {
     return fetchSpriteCacheFirst(request, env);
   }
   if (url.pathname.startsWith(`${scope.pathname}vendor/tesseract/`)) {
