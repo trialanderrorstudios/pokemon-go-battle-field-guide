@@ -3037,3 +3037,35 @@ button[data-act="savePins"] {
   font-size: 14px;
   line-height: 1.35;
 }
+
+.scanQuick {
+  display: flex;
+  gap: 8px;
+  padding: 9px 12px 10px;
+  background: #101c2b;
+  border-bottom: 1px solid #354862;
+}
+.scanQuick button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 46px;
+  border-radius: 11px;
+  padding: 4px 7px;
+  font-size: clamp(13px, 3.6vw, 16px);
+  font-weight: 800;
+}
+.directPhoto {
+  flex: 1.25;
+  background: linear-gradient(#ffe876, #ffca39);
+  color: #132137;
+  box-shadow: inset 0 -3px #c78820;
+}
+.directPhoto svg { width: 18px; flex: none; }
+.directVideo { flex: 1; background: #20334d; border: 1px solid #425c77; }
+.directVideo .recDot { padding: 3px 5px; font-size: 11px; }
+.scanPreview { display: block; max-width: 100%; width: 225px; height: auto; margin: 0 auto 12px; border-radius: 12px; }
+.caughtItem { padding: 6px 0 12px; border-bottom: 1px solid #304157; }
+.caughtItem > small { display: block; padding: 3px 4px 3px 8px; color: #c7d9ec; font-size: 14px; text-transform: capitalize; }
+.caughtItem > small b { color: var(--cyan); }
