@@ -3069,3 +3069,20 @@ button[data-act="savePins"] {
 .caughtItem { padding: 6px 0 12px; border-bottom: 1px solid #304157; }
 .caughtItem > small { display: block; padding: 3px 4px 3px 8px; color: #c7d9ec; font-size: 14px; text-transform: capitalize; }
 .caughtItem > small b { color: var(--cyan); }
+.photoMoves, .ivChoices:not(:empty) { display: grid; gap: 9px; margin: 12px 0; }
+.ivHead, .ivSort { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.ivSort { flex-wrap: wrap; margin: 12px 0; font-size: 14px; }
+.photoRow select, .ivSort select {
+  min-width: 0; max-width: 100%; min-height: 44px; padding: 7px 10px; font-size: 16px;
+  background: #0d1c2e; color: #f5f8ff; border-radius: 9px; border: 1px solid #55728f;
+}
+.photoMoves select { display: block; margin-top: 4px; width: 100%; }
+.ivGrid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 7px; }
+.ivGrid button {
+  margin: 0; padding: 9px 3px; background: #213e57; border: 1px solid #50708a;
+  color: #fff; border-radius: 10px; font-size: 15px; font-weight: 700;
+  line-height: 1.35; font-variant-numeric: tabular-nums;
+}
+.ivGrid button[aria-pressed="true"] { background: #16484f; border-color: var(--cyan); box-shadow: inset 0 0 0 1px var(--cyan); }
+.ivGrid small { display: block; font-size: 12px; font-weight: 500; color: #c7d9ec; }
+.photoRow .strongIV, .caughtItem > .strongIV, .caughtItem > .strongIV b { color: #72eec0; font-weight: 700; }

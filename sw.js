@@ -1,4 +1,4 @@
-import { APP_SHELL_REVISION, APP_VERSION, hashBytes, validateReleaseManifest } from "./src/release-manager.js?build=f1867533864cf7d8cf85c9597b971c343b7bc3d980dd630c79b7b2b2946bdaad";
+import { APP_SHELL_REVISION, APP_VERSION, hashBytes, validateReleaseManifest } from "./src/release-manager.js?build=bbf26a898e5935f16f0cbc75e9eec2891bffaba5f9dc614b5899018460b3e765";
 import { SPRITE_VARIANT_IDS } from "./src/sprites.js";
 
 export const SHELL_CACHE = `pogo-shell-v${APP_VERSION}-${APP_SHELL_REVISION}`;
