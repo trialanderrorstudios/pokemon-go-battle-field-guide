@@ -79,7 +79,6 @@
 .inside .app-shell {
   padding: 0;
 }
-.inside.v3:not(.fg-focus) .fg-aux,
 .inside.v3.fg-focus
   :is(.fg-folded, .fg-out, .fg-repeated, .guide-toggle-row, .view-segments) {
   display: none !important;
