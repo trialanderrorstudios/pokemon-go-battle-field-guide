@@ -1,4 +1,4 @@
-import { APP_SHELL_REVISION, APP_VERSION, hashBytes, validateReleaseManifest } from "./src/release-manager.js";
+import { APP_SHELL_REVISION, APP_VERSION, hashBytes, validateReleaseManifest } from "./src/release-manager.js?build=dec6e32dc85778c7";
 import { SPRITE_VARIANT_IDS } from "./src/sprites.js";
 
 export const SHELL_CACHE = `pogo-shell-v${APP_VERSION}-${APP_SHELL_REVISION}`;
@@ -575,7 +575,11 @@ async function installShell(environment = {}) {
   const cache = await env.caches.open(SHELL_CACHE);
   // Atomic on purpose: the SHELL_CODE_FILES the build writes ARE the app, and a partial shell is a
   // broken boot. Small enough that all-or-nothing is affordable.
-  await cache.addAll(SHELL_CODE_FILES);
+  // A warm browser may still have the previous bundle at the same URL.
+  // Refresh only this new install. Normal launches stay cache-first.
+  await cache.addAll(SHELL_CODE_FILES.map(path =>
+    new Request(scopedUrl(env.scope, path), { cache: "reload" })
+  ));
   // P2 (wave-s-speed, cold install): the sprite warm used to start here,
   // racing the bandwidth of the first release's own staging. It now starts
   // in activateRelease once a release has actually activated — see the

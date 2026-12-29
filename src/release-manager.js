@@ -16,7 +16,7 @@
 // try/caught, because registration RESOLVES under WebKit with workers blocked
 // and the hang lands later on serviceWorker.ready.
 export const APP_VERSION = 1;
-export const APP_SHELL_REVISION = "r220";
+export const APP_SHELL_REVISION = "r221";
 export const MANIFEST_SCHEMA_VERSION = 1;
 export const DATA_SCHEMA_VERSION = 1;
 export const RELEASE_STATES = Object.freeze([
@@ -173,7 +173,7 @@ export const SERVICE_WORKER_HANDSHAKE_MS = 5000;
 
 async function defaultRegister() {
   if (!globalThis.navigator?.serviceWorker) throw new Error("Service workers are unavailable.");
-  return globalThis.navigator.serviceWorker.register("./sw.js", { scope: "./", type: "module" });
+  return globalThis.navigator.serviceWorker.register("./sw.js", { scope: "./", type: "module", updateViaCache: "none" });
 }
 
 

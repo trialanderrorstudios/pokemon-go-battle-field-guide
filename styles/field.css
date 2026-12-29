@@ -3028,3 +3028,12 @@ button[data-act="savePins"] {
     scroll-margin-top: 124px;
   }
 }
+
+#appUpdate {
+  flex: none;
+  padding: 8px 14px;
+  background: #163e41;
+  color: #c4fff1;
+  font-size: 14px;
+  line-height: 1.35;
+}
